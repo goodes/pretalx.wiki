@@ -30,7 +30,7 @@ logs = /var/pretalx/data/logs
 
 [site]
 debug = False
-url = https://cfp.goodes.me
+url = http://cfp.goodes.me
 
 [database]
 backend = mysql
