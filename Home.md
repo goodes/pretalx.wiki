@@ -95,4 +95,8 @@ Restart=on-failure
 [Install]
 WantedBy=multi-user.target
 EOL
+
+systemctl daemon-reload
+systemctl enable pretalx-web
+systemctl start pretalx-web 
 ```
