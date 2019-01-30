@@ -54,3 +54,8 @@ backend = redis://127.0.0.1/1
 broker = redis://127.0.0.1/2
 EOL
 ```
+
+```
+su pretalx -c "pip install --user -U pip setuptools wheel redis gunicorn mysqlclient"
+su pretalx -c "mkdir -p /var/pretalx/data/media"
+```
