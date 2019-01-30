@@ -6,6 +6,8 @@ apt-get update
 adduser pretalx --disabled-password --home /var/pretalx
 apt-get install  python3.6 python3.6-dev python3.6-venv redis-server mysql-server-5.7 mysql-client-5.7 git build-essential libssl-dev gettext libmariadb-client-lgpl-dev libpq-dev locales libmemcached-dev build-essential 
 # when prompted, set the root password for mysql
+wget https://bootstrap.pypa.io/get-pip.py
+python3.6 get-pip.py
 ```
 
 run `mysql -u root -p`
