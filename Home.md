@@ -8,6 +8,10 @@ apt-get install  python3.6 python3.6-dev python3.6-venv redis-server mysql-serve
 # when prompted, set the root password for mysql
 wget https://bootstrap.pypa.io/get-pip.py
 python3.6 get-pip.py
+mkdir /etc/pretalx
+touch /etc/pretalx/pretalx.cfg
+chown -R pretalx:pretalx /etc/pretalx/
+chmod 0600 /etc/pretalx/pretalx.cfg
 ```
 
 run `mysql -u root -p`
