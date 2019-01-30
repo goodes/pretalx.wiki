@@ -7,3 +7,9 @@ apt-get install redis-server mysql-server-5.7 mysql-client-5.7 git build-essenti
 # when prompted, set the root password for mysql
 ```
 
+run `mysql -u root -p`
+```
+CREATE DATABASE pretalx DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_general_ci;
+GRANT ALL PRIVILEGES ON pretalx.* TO pretalx@'localhost' IDENTIFIED BY 'pretalxpwd';
+FLUSH PRIVILEGES;
+```
