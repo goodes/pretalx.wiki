@@ -96,7 +96,25 @@ Restart=on-failure
 WantedBy=multi-user.target
 EOL
 
+cat > /etc/systemd/system/pretalx-worker.service << EOL
+[Unit]
+Description=pretalx background worker
+After=network.target
+
+[Service]
+User=pretalx
+Group=pretalx
+Environment="VIRTUAL_ENV=/var/pretalx/venv"
+Environment="PATH=/var/pretalx/venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/var/pretalx/venv/bin/celery -A pretalx.celery_app worker -l info
+WorkingDirectory=/var/pretalx
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+EOL
+
 systemctl daemon-reload
-systemctl enable pretalx-web
-systemctl start pretalx-web 
+systemctl enable pretalx-web  pretalx-worker
+systemctl start pretalx-web  pretalx-worker
 ```
