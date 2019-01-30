@@ -60,11 +60,39 @@ EOL
 
 ```
 cd
-pip install --user -U pip setuptools wheel redis gunicorn mysqlclient
-mkdir -p /var/pretalx/data/media
+python3.6 -m venv venv
+source ~/venv/bin/activate
+pip install -U pip setuptools wheel redis gunicorn mysqlclient
+mkdir -p /var/pretalx/data/{media,logs}
 git clone https://github.com/goodes/pretalx.git
 cd ~/pretalx/src
-python3.6 setup.py develop --user
+python3.6 setup.py develop
 cd
 python3.6 -m pretalx migrate
+python3.6 -m pretalx rebuild
+python3.6 -m pretalx init
+```
+
+as root
+```
+cat > /etc/systemd/system/pretalx-web.service << EOL
+[Unit]
+Description=pretalx web service
+After=network.target
+
+[Service]
+User=pretalx
+Group=pretalx
+Environment="VIRTUAL_ENV=/var/pretalx/venv"
+Environment="PATH=/var/pretalx/venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/var/pretalx/venv/bin/gunicorn pretalx.wsgi \
+                      --name pretalx --workers 5 \
+                      --max-requests 1200  --max-requests-jitter 50 \
+                      --log-level=info --bind=127.0.0.1:8345
+WorkingDirectory=/var/pretalx
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+EOL
 ```
