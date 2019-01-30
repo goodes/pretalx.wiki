@@ -55,8 +55,16 @@ broker = redis://127.0.0.1/2
 EOL
 ```
 
+
+`su pretalx -`
+
 ```
-su pretalx -c "pip install --user -U pip setuptools wheel redis gunicorn mysqlclient"
-su pretalx -c "mkdir -p /var/pretalx/data/media"
-su pretalx -c "cd ~; git clone https://github.com/goodes/pretalx.git"
+cd
+pip install --user -U pip setuptools wheel redis gunicorn mysqlclient
+mkdir -p /var/pretalx/data/media
+git clone https://github.com/goodes/pretalx.git
+cd ~/pretalx/src
+python3.6 setup.py develop --user
+cd
+python3.6 -m pretalx migrate
 ```
