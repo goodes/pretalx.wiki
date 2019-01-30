@@ -58,4 +58,5 @@ EOL
 ```
 su pretalx -c "pip install --user -U pip setuptools wheel redis gunicorn mysqlclient"
 su pretalx -c "mkdir -p /var/pretalx/data/media"
+su pretalx -c "cd ~; git clone https://github.com/goodes/pretalx.git"
 ```
