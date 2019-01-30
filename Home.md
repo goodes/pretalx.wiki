@@ -4,5 +4,6 @@ Server setup
 apt-get update
 adduser pretalx --disabled-password --home /var/pretalx
 apt-get install redis-server mysql-server-5.7 mysql-client-5.7 git build-essential python3-virtualenv libssl-dev gettext python3-pip libmariadb-client-lgpl-dev libpq-dev locales libmemcached-dev build-essential 
+# when prompted, set the root password for mysql
 ```
 
