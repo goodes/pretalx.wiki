@@ -20,3 +20,37 @@ CREATE DATABASE pretalx DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_ge
 GRANT ALL PRIVILEGES ON pretalx.* TO pretalx@'localhost' IDENTIFIED BY 'pretalxpwd';
 FLUSH PRIVILEGES;
 ```
+
+```
+cat > /etc/pretalx/pretalx.cfg << EOL
+[filesystem]
+data = /var/pretalx/data
+media = /var/pretalx/data/media
+logs = /var/pretalx/data/logs
+
+[site]
+debug = False
+url = https://cfp.goodes.me
+
+[database]
+backend = mysql
+name = pretalx
+user = pretalx
+password = pretalxpwd
+host = localhost
+port = 5432
+
+#[mail]
+#from = admin@localhost
+#host = localhost
+#port = 25
+#user = admin
+#password = something
+#tls = False
+#ssl = True
+
+[celery]
+backend = redis://127.0.0.1/1
+broker = redis://127.0.0.1/2
+EOL
+```
