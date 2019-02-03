@@ -1,7 +1,9 @@
+**UBUNTU 18.04**
+
 Server setup
 
 ```
-add-apt-repository ppa:jonathonf/python-3.6
+#add-apt-repository ppa:jonathonf/python-3.6
 apt-get update
 adduser pretalx --disabled-password --home /var/pretalx
 apt-get install  python3.6 python3.6-dev python3.6-venv redis-server mysql-server-5.7 mysql-client-5.7 git build-essential libssl-dev gettext libmysqlclient-dev libpq-dev locales libmemcached-dev build-essential 
