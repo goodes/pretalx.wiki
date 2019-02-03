@@ -132,6 +132,7 @@ nginx
 
 ```
 apt-get install -y nginx
+rm /etc/nginx/sites-enabled/default
 
 cat > /etc/nginx/conf.d/pretalx.conf << EOL
 proxy_cache_path /tmp/nginx-pretalx levels=1:2 keys_zone=pretalx_static:10m inactive=60m max_size=250m;
@@ -191,5 +192,6 @@ server {
 }
 EOL
 
+ln -s /etc/nginx/conf.d/pretalx.conf /etc/nginx/sites-enabled/
 systemctl enable nginx.service
 systemctl start nginx.service
