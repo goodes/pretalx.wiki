@@ -125,4 +125,13 @@ EOL
 systemctl daemon-reload
 systemctl enable pretalx-web  pretalx-worker
 systemctl start pretalx-web  pretalx-worker
+
 ```
+
+nginx
+
+```
+apt-get install -y nginx
+
+cat > /etc/nginx/conf.d/pretalx.conf << EOL
+EOL
